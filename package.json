@@ -1,0 +1,57 @@
+{
+  "name": "antigravity-sdk-ts",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for Google Antigravity",
+  "author": "Boda01099",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "antigravity",
+    "sdk",
+    "typescript",
+    "google",
+    "agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Boda01099/antigravity-sdk-ts.git"
+  },
+  "homepage": "https://github.com/Boda01099/antigravity-sdk-ts#readme",
+  "bugs": {
+    "url": "https://github.com/Boda01099/antigravity-sdk-ts/issues"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vitest run src/e2e/e2e.test.ts",
+    "format": "prettier --write \"src/**/*.ts\""
+  },
+  "dependencies": {
+    "ws": "^8.20.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/ws": "^8.18.1",
+    "prettier": "^3.2.4",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.1"
+  }
+}

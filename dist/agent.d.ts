@@ -1,0 +1,32 @@
+import { AgentConfig } from './connections/connection.js';
+import { Conversation } from './conversation/conversation.js';
+import type { Trigger } from './triggers/triggers.js';
+import { ChatResponse } from './types.js';
+import type { Content } from './types.js';
+export declare class Agent {
+    readonly _config: AgentConfig;
+    private _strategy;
+    private _conversation;
+    private _toolRunner;
+    private _hookRunner;
+    private _triggerRunner;
+    private _mcpBridge;
+    private _pendingHooks;
+    private _pendingTriggers;
+    private _exitStack;
+    constructor(config: AgentConfig);
+    registerHook(hook: any): void;
+    register_hook(hook: any): void;
+    registerTrigger(trigger: Trigger): void;
+    register_trigger(trigger: Trigger): void;
+    start(): Promise<Agent>;
+    close(): Promise<void>;
+    [Symbol.asyncDispose](): Promise<void>;
+    __aenter__(): Promise<Agent>;
+    __aexit__(excType?: any, excVal?: any, excTb?: any): Promise<void>;
+    chat(prompt: Content): Promise<ChatResponse>;
+    get isStarted(): boolean;
+    get conversation(): Conversation;
+    get conversationId(): string | null;
+    get conversation_id(): string | null;
+}
